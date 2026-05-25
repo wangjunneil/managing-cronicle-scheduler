@@ -1,0 +1,21 @@
+[project]
+name = "managing-cronicle-scheduler"
+version = "0.1.0"
+description = "Cronicle timed task scheduler MCP server"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.10.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+managing-cronicle-scheduler = "managing_cronicle_scheduler.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/managing_cronicle_scheduler"]

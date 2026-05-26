@@ -55,8 +55,8 @@ cp .env.example .env
 编辑 `.env`：
 
 ```env
-CRONICLE_BASE_URL=https://cron.boscloud.cn
-CRONICLE_API_KEY=86ef4eff9e37f3173741dca98ee1bdea
+CRONICLE_BASE_URL=https://cron.example.com
+CRONICLE_API_KEY=your-32-character-hex-api-key
 CRONICLE_DEFAULT_CATEGORY=cmp6jqxkx01
 CRONICLE_DEFAULT_TARGET=allgrp
 CRONICLE_DEFAULT_PLUGIN=urlplug
@@ -109,11 +109,20 @@ SSE 端点：`/sse`，Streamable HTTP 端点：`/mcp`。
         "/absolute/path/to/managing-cronicle-scheduler",
         "run",
         "managing-cronicle-scheduler"
-      ]
+      ],
+      "env": {
+        "CRONICLE_BASE_URL": "https://cron.example.com",
+        "CRONICLE_API_KEY": "your-32-character-hex-api-key",
+        "CRONICLE_DEFAULT_CATEGORY": "cmp6jqxkx01",
+        "CRONICLE_DEFAULT_TARGET": "allgrp",
+        "CRONICLE_DEFAULT_PLUGIN": "urlplug"
+      }
     }
   }
 }
 ```
+
+通过 `env` 字段直接注入环境变量，无需 `.env` 文件。只有 `CRONICLE_BASE_URL` 和 `CRONICLE_API_KEY` 为必填，其余三项有默认值可省略。
 
 如果配置界面是逐项填写：
 
@@ -144,10 +153,14 @@ opencode mcp add
   "command": [
     "uv",
     "--directory",
-    "/Users/wangjun/Workspace/boscloud/managing-cronicle-scheduler",
+    "/absolute/path/to/managing-cronicle-scheduler",
     "run",
     "managing-cronicle-scheduler"
-  ]
+  ],
+  "env": {
+    "CRONICLE_BASE_URL": "https://cron.example.com",
+    "CRONICLE_API_KEY": "your-32-character-hex-api-key"
+  }
 }
 ```
 
